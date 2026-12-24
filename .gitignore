@@ -1,0 +1,60 @@
+# ==============================================================================
+# ROS 2 Workspace (.gitignore)
+# Note: progress.md is intentionally tracked for team collaboration.
+# ==============================================================================
+
+# --- ROS 2 / colcon build artifacts ---
+build/
+install/
+log/
+colcon_*/
+.colcon/
+
+# --- Python caches & virtual environments ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# --- IDE / Editor / OS ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Secrets & local environment ---
+.env
+.env.*
+!.env.example
+.deepseek_api_key
+api.txt
+
+# --- Training outputs, datasets, weights & rosbags ---
+runs/
+host_training/runs/
+host_training/home_robot_dataset/
+*.pt
+*.onnx
+*.engine
+*.db3
+*.mcap
+*.bag
+rosbag2_*/
+
+# --- Runtime logs & local evaluation dumps ---
+*.log
+eval_outputs/
+
+# --- Personal AI Agent local handoff files (progress.md kept for team sync) ---
+.progress.local.md
+.agy/
+.codex/

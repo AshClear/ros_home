@@ -1,0 +1,53 @@
+# Preset patrol trajectories for 5 dynamic humans (one per functional region).
+# All waypoints stay well clear of walls and furniture with open front space for docking/imaging.
+humans:
+  person_A:
+    region: living_room
+    description: "Tall male, royal blue T-shirt, jeans (OpenRobotics Standing person, 1.80m)"
+    speed: 0.22
+    pause_sec: 2.5
+    waypoints:
+      - [5.40, 2.50]
+      - [5.40, 5.10]
+      - [6.60, 5.10]
+      - [5.40, 5.10]
+
+  person_B:
+    region: dining_room
+    description: "Medium female, crimson red dress, handbag (OpenRobotics FemaleVisitor, 1.65m)"
+    speed: 0.20
+    pause_sec: 2.5
+    waypoints:
+      - [10.00, 5.75]
+      - [12.40, 5.75]
+
+  person_C:
+    region: bedroom
+    description: "Shorter female, ponytail, yellow T-shirt, jeans (OpenRobotics Casual female, 1.55m)"
+    speed: 0.18
+    pause_sec: 2.5
+    waypoints:
+      - [2.95, 1.35]
+      - [2.95, 3.65]
+
+  person_D:
+    region: kitchen
+    description: "Sturdy male, emerald green T-shirt, brown shorts, phone (OpenRobotics MaleVisitorOnPhone, 1.75m)"
+    speed: 0.18
+    pause_sec: 2.5
+    waypoints:
+      - [13.35, 2.15]
+      - [13.95, 2.15]
+      - [13.95, 2.95]
+      - [13.35, 2.95]
+
+  person_E:
+    region: balcony
+    description: "Tall female, violet purple dress, tablet/clipboard (OpenRobotics Nurse re-textured, 1.70m)"
+    speed: 0.22
+    pause_sec: 2.5
+    waypoints:
+      - [5.80, 1.15]
+      - [7.40, 1.15]
+      - [9.80, 1.15]
+      - [7.40, 1.15]

@@ -1,0 +1,40 @@
+# Named functional waypoints in world/map coordinates (meters, radians)
+# All positions verified collision-free with >0.6m clearance to static walls/furniture
+waypoints:
+  kitchen_home:
+    region: kitchen
+    x: 12.90
+    y: 4.05
+    yaw: 3.14159
+
+  dining_table_dock:
+    region: dining_room
+    x: 9.70
+    y: 4.10
+    yaw: 0.0
+
+  # Regional inspection viewpoints (robot navigates here and scans for target person)
+  regions:
+    living_room:
+      cn_name: "客厅"
+      viewpoints:
+        - {x: 6.10, y: 5.55, yaw: -1.85}
+        - {x: 5.80, y: 2.35, yaw: 1.57}
+    dining_room:
+      cn_name: "餐厅"
+      viewpoints:
+        - {x: 9.80, y: 5.55, yaw: 0.0}
+    bedroom:
+      cn_name: "卧室"
+      viewpoints:
+        - {x: 3.45, y: 4.40, yaw: -1.85}
+        - {x: 3.25, y: 2.50, yaw: -1.57}
+    kitchen:
+      cn_name: "厨房"
+      viewpoints:
+        - {x: 12.85, y: 3.85, yaw: -1.30}
+    balcony:
+      cn_name: "阳台"
+      viewpoints:
+        - {x: 6.60, y: 1.35, yaw: 0.0}
+        - {x: 9.60, y: 1.35, yaw: 3.14159}

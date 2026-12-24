@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="fruit_pear">
+    <static>false</static>
+    <link name="link">
+      <inertial>
+        <mass>0.19</mass>
+        <inertia><ixx>0.00014</ixx><iyy>0.00014</iyy><izz>0.00011</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0.008 0 0 0</pose>
+        <geometry><cylinder><radius>0.038</radius><length>0.095</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+      </collision>
+      <visual name="lower_bulb">
+        <pose>0 0 -0.010 0 0 0</pose>
+        <geometry><sphere><radius>0.039</radius></sphere></geometry>
+        <material><ambient>0.312 0.492 0.096 1.00</ambient><diffuse>0.520 0.820 0.160 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material>
+      </visual>
+      <visual name="upper_neck">
+        <pose>0 0 0.030 0 0 0</pose>
+        <geometry><sphere><radius>0.025</radius></sphere></geometry>
+        <material><ambient>0.348 0.510 0.120 1.00</ambient><diffuse>0.580 0.850 0.200 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material>
+      </visual>
+      <visual name="stem">
+        <pose>0 0 0.060 0 0.1 0</pose>
+        <geometry><cylinder><radius>0.004</radius><length>0.022</length></cylinder></geometry>
+        <material><ambient>0.216 0.132 0.048 1.00</ambient><diffuse>0.360 0.220 0.080 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

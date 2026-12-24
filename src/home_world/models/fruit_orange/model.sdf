@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="fruit_orange">
+    <static>false</static>
+    <link name="link">
+      <inertial>
+        <mass>0.20</mass>
+        <inertia><ixx>0.00015</ixx><iyy>0.00015</iyy><izz>0.00015</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><cylinder><radius>0.044</radius><length>0.088</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction></surface>
+      </collision>
+      <visual name="body">
+        <geometry><sphere><radius>0.044</radius></sphere></geometry>
+        <material><ambient>0.588 0.300 0.012 1.00</ambient><diffuse>0.980 0.500 0.020 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material>
+      </visual>
+      <visual name="calyx">
+        <pose>0 0 0.044 0 0 0</pose>
+        <geometry><cylinder><radius>0.009</radius><length>0.005</length></cylinder></geometry>
+        <material><ambient>0.090 0.270 0.072 1.00</ambient><diffuse>0.150 0.450 0.120 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

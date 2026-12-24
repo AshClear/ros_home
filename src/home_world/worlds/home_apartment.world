@@ -1,0 +1,513 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="home_apartment">
+    <physics type="ode">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>500</real_time_update_rate>
+    </physics>
+
+    <scene>
+      <ambient>0.65 0.65 0.65 1.0</ambient>
+      <background>0.82 0.88 0.94 1.0</background>
+      <shadows>false</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>7.5 5.0 12.0 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation><range>1000</range><constant>0.9</constant><linear>0.01</linear><quadratic>0.001</quadratic></attenuation>
+      <direction>-0.3 0.2 -0.9</direction>
+    </light>
+
+    <!-- ROS 2 Gazebo state plugin for ground-truth evaluation and reliable grasp attachment -->
+    <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so">
+      <ros>
+        <namespace>/gazebo</namespace>
+      </ros>
+      <update_rate>50.0</update_rate>
+    </plugin>
+
+    <!-- Ground plane -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+          <material><ambient>0.450 0.450 0.450 1.00</ambient><diffuse>0.750 0.750 0.750 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Apartment Floor Zones -->
+    <model name="floor_sbed">
+      <static>true</static>
+      <pose>2.050 2.700 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>4.000 5.300 0.004</size></box></geometry><material><ambient>0.432 0.312 0.204 1.00</ambient><diffuse>0.720 0.520 0.340 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="floor_nbed">
+      <static>true</static>
+      <pose>2.050 8.000 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>4.000 5.100 0.004</size></box></geometry><material><ambient>0.432 0.312 0.204 1.00</ambient><diffuse>0.720 0.520 0.340 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="floor_living_dining">
+      <static>true</static>
+      <pose>8.100 4.200 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>7.900 4.700 0.004</size></box></geometry><material><ambient>0.558 0.528 0.444 1.00</ambient><diffuse>0.930 0.880 0.740 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="floor_foyer">
+      <static>true</static>
+      <pose>13.300 5.800 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>2.500 1.500 0.004</size></box></geometry><material><ambient>0.552 0.522 0.438 1.00</ambient><diffuse>0.920 0.870 0.730 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="floor_balcony">
+      <static>true</static>
+      <pose>8.050 0.900 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>7.800 1.700 0.004</size></box></geometry><material><ambient>0.444 0.372 0.312 1.00</ambient><diffuse>0.740 0.620 0.520 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="floor_kitchen">
+      <static>true</static>
+      <pose>13.600 2.900 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>3.100 4.100 0.004</size></box></geometry><material><ambient>0.528 0.540 0.540 1.00</ambient><diffuse>0.880 0.900 0.900 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="floor_bath_store">
+      <static>true</static>
+      <pose>6.650 8.600 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>5.000 3.900 0.004</size></box></geometry><material><ambient>0.516 0.528 0.492 1.00</ambient><diffuse>0.860 0.880 0.820 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+
+    <!-- Apartment Walls (based on floor_plan_reference.jpg, passages >= 1.5m) -->
+    <model name="wall_west">
+      <static>true</static>
+      <pose>0.000 5.300 1.250 0 0 1.571</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>10.600 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>10.600 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_north_west">
+      <static>true</static>
+      <pose>4.600 10.600 1.250 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>9.200 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>9.200 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_east_upper_step">
+      <static>true</static>
+      <pose>9.200 8.600 1.250 0 0 -1.571</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>4.000 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>4.000 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_north_dining">
+      <static>true</static>
+      <pose>11.900 6.600 1.250 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>5.400 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>5.400 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_east_foyer">
+      <static>true</static>
+      <pose>14.600 5.800 1.250 0 0 -1.571</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.600 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.600 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_north_kitchen_step">
+      <static>true</static>
+      <pose>14.900 5.000 1.250 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.600 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.600 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_east_kitchen">
+      <static>true</static>
+      <pose>15.200 2.900 1.250 0 0 -1.571</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>4.200 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>4.200 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_south_kitchen">
+      <static>true</static>
+      <pose>13.600 0.800 1.250 0 0 3.142</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.200 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>3.200 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_south_step_balcony">
+      <static>true</static>
+      <pose>12.000 0.400 1.250 0 0 -1.571</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.800 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.800 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_south_main">
+      <static>true</static>
+      <pose>6.000 0.000 1.250 0 0 3.142</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>12.000 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>12.000 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_bed_mid">
+      <static>true</static>
+      <pose>2.050 5.400 1.250 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>4.100 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>4.100 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_sbed_east_low">
+      <static>true</static>
+      <pose>4.100 1.850 1.250 0 0 1.571</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.700 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>3.700 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_nbed_east_high">
+      <static>true</static>
+      <pose>4.100 8.850 1.250 0 0 1.571</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.500 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>3.500 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_top_div_left">
+      <static>true</static>
+      <pose>4.650 6.600 1.250 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.100 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.100 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_top_div_right">
+      <static>true</static>
+      <pose>8.100 6.600 1.250 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>2.200 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>2.200 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_bath_storage_sep">
+      <static>true</static>
+      <pose>6.000 9.400 1.250 0 0 1.571</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>2.400 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>2.400 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_balcony_left">
+      <static>true</static>
+      <pose>4.650 1.800 1.250 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.100 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.100 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_balcony_mid">
+      <static>true</static>
+      <pose>8.600 1.800 1.250 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.600 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.600 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_balcony_right">
+      <static>true</static>
+      <pose>11.700 1.800 1.250 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.600 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.600 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_kitchen_west_low">
+      <static>true</static>
+      <pose>12.000 1.500 1.250 0 0 1.571</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.400 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.400 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_kitchen_west_high">
+      <static>true</static>
+      <pose>12.000 4.450 1.250 0 0 1.571</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.100 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.100 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="wall_kitchen_north_inner">
+      <static>true</static>
+      <pose>13.300 5.000 1.250 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>2.600 0.150 2.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>2.600 0.150 2.500</size></box></geometry><material><ambient>0.546 0.534 0.510 1.00</ambient><diffuse>0.910 0.890 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+
+    <!-- Matching Furniture and Obstacles in all 5 regions -->
+    <model name="living_sofa_seat">
+      <static>true</static>
+      <pose>8.400 3.500 0.220 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.800 2.200 0.440</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.800 2.200 0.440</size></box></geometry><material><ambient>0.540 0.516 0.468 1.00</ambient><diffuse>0.900 0.860 0.780 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="living_sofa_back">
+      <static>true</static>
+      <pose>8.720 3.500 0.550 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.180 2.200 0.650</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.180 2.200 0.650</size></box></geometry><material><ambient>0.510 0.480 0.432 1.00</ambient><diffuse>0.850 0.800 0.720 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="living_tv_cabinet">
+      <static>true</static>
+      <pose>4.420 3.500 0.280 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.420 1.800 0.560</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.420 1.800 0.560</size></box></geometry><material><ambient>0.270 0.168 0.096 1.00</ambient><diffuse>0.450 0.280 0.160 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="living_tv_screen">
+      <static>true</static>
+      <pose>4.350 3.500 0.920 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.080 1.300 0.720</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.080 1.300 0.720</size></box></geometry><material><ambient>0.060 0.060 0.072 1.00</ambient><diffuse>0.100 0.100 0.120 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="living_obstacle_coffee_table">
+      <static>true</static>
+      <pose>6.750 3.500 0.210 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.680 1.050 0.420</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.680 1.050 0.420</size></box></geometry><material><ambient>0.336 0.228 0.132 1.00</ambient><diffuse>0.560 0.380 0.220 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="dining_table_top">
+      <static>true</static>
+      <pose>10.700 4.100 0.680 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.900 1.500 0.040</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.900 1.500 0.040</size></box></geometry><material><ambient>0.312 0.204 0.108 1.00</ambient><diffuse>0.520 0.340 0.180 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="dining_table_leg1">
+      <static>true</static>
+      <pose>10.320 3.420 0.330 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.070 0.070 0.660</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.070 0.070 0.660</size></box></geometry><material><ambient>0.240 0.156 0.084 1.00</ambient><diffuse>0.400 0.260 0.140 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="dining_table_leg2">
+      <static>true</static>
+      <pose>11.080 3.420 0.330 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.070 0.070 0.660</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.070 0.070 0.660</size></box></geometry><material><ambient>0.240 0.156 0.084 1.00</ambient><diffuse>0.400 0.260 0.140 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="dining_table_leg3">
+      <static>true</static>
+      <pose>10.320 4.780 0.330 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.070 0.070 0.660</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.070 0.070 0.660</size></box></geometry><material><ambient>0.240 0.156 0.084 1.00</ambient><diffuse>0.400 0.260 0.140 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="dining_table_leg4">
+      <static>true</static>
+      <pose>11.080 4.780 0.330 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.070 0.070 0.660</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.070 0.070 0.660</size></box></geometry><material><ambient>0.240 0.156 0.084 1.00</ambient><diffuse>0.400 0.260 0.140 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="dining_chair_e1">
+      <static>true</static>
+      <pose>11.420 3.700 0.230 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.420 0.420 0.460</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.420 0.420 0.460</size></box></geometry><material><ambient>0.372 0.264 0.156 1.00</ambient><diffuse>0.620 0.440 0.260 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="dining_chair_e2">
+      <static>true</static>
+      <pose>11.420 4.500 0.230 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.420 0.420 0.460</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.420 0.420 0.460</size></box></geometry><material><ambient>0.372 0.264 0.156 1.00</ambient><diffuse>0.620 0.440 0.260 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="dining_obstacle_cabinet">
+      <static>true</static>
+      <pose>13.600 6.220 0.380 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.100 0.450 0.760</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.100 0.450 0.760</size></box></geometry><material><ambient>0.288 0.192 0.108 1.00</ambient><diffuse>0.480 0.320 0.180 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="bedroom_bed_frame">
+      <static>true</static>
+      <pose>1.120 2.250 0.250 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>2.000 1.800 0.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>2.000 1.800 0.500</size></box></geometry><material><ambient>0.516 0.480 0.432 1.00</ambient><diffuse>0.860 0.800 0.720 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="bedroom_bed_headboard">
+      <static>true</static>
+      <pose>0.160 2.250 0.580 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.140 1.840 0.900</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.140 1.840 0.900</size></box></geometry><material><ambient>0.276 0.180 0.108 1.00</ambient><diffuse>0.460 0.300 0.180 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="bedroom_wardrobe">
+      <static>true</static>
+      <pose>1.150 5.020 1.000 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.900 0.560 2.000</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.900 0.560 2.000</size></box></geometry><material><ambient>0.396 0.288 0.180 1.00</ambient><diffuse>0.660 0.480 0.300 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="bedroom_obstacle_ottoman">
+      <static>true</static>
+      <pose>1.850 0.750 0.240 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.280</radius><length>0.480</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.280</radius><length>0.480</length></cylinder></geometry><material><ambient>0.204 0.288 0.372 1.00</ambient><diffuse>0.340 0.480 0.620 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="nbedroom_bed">
+      <static>true</static>
+      <pose>1.120 8.200 0.250 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>2.000 1.750 0.500</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>2.000 1.750 0.500</size></box></geometry><material><ambient>0.504 0.468 0.432 1.00</ambient><diffuse>0.840 0.780 0.720 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="nbedroom_plant">
+      <static>true</static>
+      <pose>3.450 9.850 0.400 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.280</radius><length>0.800</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.280</radius><length>0.800</length></cylinder></geometry><material><ambient>0.108 0.336 0.132 1.00</ambient><diffuse>0.180 0.560 0.220 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="kitchen_stove_counter">
+      <static>true</static>
+      <pose>14.750 2.950 0.420 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.680 3.600 0.840</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.680 3.600 0.840</size></box></geometry><material><ambient>0.504 0.516 0.528 1.00</ambient><diffuse>0.840 0.860 0.880 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="kitchen_sink_counter">
+      <static>true</static>
+      <pose>13.350 1.220 0.420 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>2.000 0.620 0.840</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>2.000 0.620 0.840</size></box></geometry><material><ambient>0.480 0.498 0.510 1.00</ambient><diffuse>0.800 0.830 0.850 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="kitchen_obstacle_bin">
+      <static>true</static>
+      <pose>14.150 4.450 0.350 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.460 0.460 0.700</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.460 0.460 0.700</size></box></geometry><material><ambient>0.252 0.276 0.300 1.00</ambient><diffuse>0.420 0.460 0.500 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="balcony_planter">
+      <static>true</static>
+      <pose>4.950 0.380 0.320 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.350 0.480 0.640</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.350 0.480 0.640</size></box></geometry><material><ambient>0.120 0.348 0.144 1.00</ambient><diffuse>0.200 0.580 0.240 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="balcony_washer">
+      <static>true</static>
+      <pose>11.150 0.420 0.420 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.700 0.620 0.840</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.700 0.620 0.840</size></box></geometry><material><ambient>0.552 0.558 0.570 1.00</ambient><diffuse>0.920 0.930 0.950 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="balcony_obstacle_pot">
+      <static>true</static>
+      <pose>8.450 0.420 0.280 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.240</radius><length>0.560</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.240</radius><length>0.560</length></cylinder></geometry><material><ambient>0.432 0.228 0.120 1.00</ambient><diffuse>0.720 0.380 0.200 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="study_desk">
+      <static>true</static>
+      <pose>8.550 8.200 0.380 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.800 1.500 0.760</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.800 1.500 0.760</size></box></geometry><material><ambient>0.384 0.252 0.120 1.00</ambient><diffuse>0.640 0.420 0.200 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+    <model name="bath_tub">
+      <static>true</static>
+      <pose>4.850 9.650 0.280 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.200 0.800 0.560</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.200 0.800 0.560</size></box></geometry><material><ambient>0.564 0.576 0.588 1.00</ambient><diffuse>0.940 0.960 0.980 1.00</diffuse><specular>0.15 0.15 0.15 1.0</specular></material></visual>
+      </link>
+    </model>
+
+    <!-- 5 Self-Modeled Fruits on Dining Table -->
+
+    <include><uri>model://fruit_apple</uri><name>fruit_apple</name><pose>10.40 3.78 0.745 0 0 0</pose></include>
+    <include><uri>model://fruit_orange</uri><name>fruit_orange</name><pose>10.40 3.94 0.747 0 0 0</pose></include>
+    <include><uri>model://fruit_banana</uri><name>fruit_banana</name><pose>10.40 4.10 0.728 0 0 0</pose></include>
+    <include><uri>model://fruit_pear</uri><name>fruit_pear</name><pose>10.40 4.26 0.748 0 0 0</pose></include>
+    <include><uri>model://fruit_grape</uri><name>fruit_grape</name><pose>10.40 4.42 0.746 0 0 0</pose></include>
+
+
+    <!-- 5 Dynamic Humans (A: Living, B: Dining, C: Bedroom, D: Kitchen, E: Balcony) -->
+
+    <include><uri>model://person_A</uri><name>person_A</name><pose>5.40 2.50 0.0 0 0 1.5708</pose></include>
+    <include><uri>model://person_B</uri><name>person_B</name><pose>10.00 5.75 0.0 0 0 0.0</pose></include>
+    <include><uri>model://person_C</uri><name>person_C</name><pose>2.95 1.35 0.0 0 0 1.5708</pose></include>
+    <include><uri>model://person_D</uri><name>person_D</name><pose>13.35 2.15 0.0 0 0 0.0</pose></include>
+    <include><uri>model://person_E</uri><name>person_E</name><pose>5.80 1.15 0.0 0 0 0.0</pose></include>
+
+  </world>
+</sdf>

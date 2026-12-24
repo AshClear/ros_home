@@ -1,0 +1,38 @@
+# 10-class perception taxonomy (5 self-modeled fruits + 5 distinct humans)
+classes:
+  0: apple
+  1: orange
+  2: banana
+  3: pear
+  4: grape
+  5: person_A
+  6: person_B
+  7: person_C
+  8: person_D
+  9: person_E
+
+fruits:
+  - apple
+  - orange
+  - banana
+  - pear
+  - grape
+
+persons:
+  - person_A
+  - person_B
+  - person_C
+  - person_D
+  - person_E
+
+gazebo_entity_map:
+  apple: fruit_apple
+  orange: fruit_orange
+  banana: fruit_banana
+  pear: fruit_pear
+  grape: fruit_grape
+  person_A: person_A
+  person_B: person_B
+  person_C: person_C
+  person_D: person_D
+  person_E: person_E
