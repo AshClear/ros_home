@@ -44,6 +44,7 @@ host_training/runs/
 host_training/home_robot_dataset/
 *.pt
 *.onnx
+!src/robot_perception/weights/best.onnx
 *.engine
 *.db3
 *.mcap

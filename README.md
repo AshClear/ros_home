@@ -35,11 +35,11 @@
 
 ## 3. 外置权重与大型资源说明
 
-仓库 `.gitignore` 默认忽略权重与训练数据集。新成员拉取代码后请按以下路径放置对应资源（未放置权重时 `perception_node` 会自动回退至 HSV+RGB-D 备用模式）：
+仓库已内置部署推理权重 `src/robot_perception/weights/best.onnx`（11.70 MB），拉取代码后即可直接运行 `opencv_onnx` 视觉推理；训练数据集与中间 `.pt` 权重仍通过 `.gitignore` 忽略，按需外置：
 
-| 目标存放路径 | 文件类型 | 参考体积 | 用途 | 下载链接 |
+| 目标存放路径 | 文件类型 | 参考体积 | 用途 | 获取方式 / 下载链接 |
 | :--- | :--- | :--- | :--- | :--- |
-| `src/robot_perception/weights/best.onnx` | ONNX 推理权重 | `11.70 MB` | `perception_node` 默认 OpenCV DNN 推理权重 | `[待填入]` |
+| `src/robot_perception/weights/best.onnx` | ONNX 推理权重 | `11.70 MB` | `perception_node` 默认 OpenCV DNN 推理权重 | **已内置于仓库（克隆即用）** |
 | `host_training/home_robot_dataset/` | YOLO 图像与标注集 | `[待确认]` | 宿主机 GPU 重新训练 YOLOv8 用多视角数据集 | `[待填入]` |
 | `host_training/runs/.../weights/best.pt` | PyTorch 训练权重 | `5.96 MB` | 宿主机训练产出权重（可选用于 `ultralytics_pt` 后端） | `[待填入]` |
 | `host_training/yolo26n.pt` | Ultralytics 校验权重 | `5.29 MB` | Ultralytics 训练 AMP 自动下载校验文件 | `[待填入]` |
